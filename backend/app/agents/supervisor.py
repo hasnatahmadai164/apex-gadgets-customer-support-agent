@@ -20,7 +20,7 @@ class RouteDecision(BaseModel):
 
 def router_node(state: GraphState) -> dict:
     settings = get_settings()
-    llm = get_chat_model(settings.azure_deployment_router).with_structured_output(RouteDecision)
+    llm = get_chat_model(settings.openai_model_router).with_structured_output(RouteDecision)
 
     recent_messages = state["messages"][-6:]
     transcript = "\n".join(f"{message.type}: {message.content}" for message in recent_messages)
