@@ -38,7 +38,7 @@ def retrieve_node(state: RAGState) -> dict:
 
 def grade_node(state: RAGState) -> dict:
     settings = get_settings()
-    llm = get_chat_model(settings.azure_deployment_rag).with_structured_output(GradeResult)
+    llm = get_chat_model(settings.openai_model_rag).with_structured_output(GradeResult)
 
     context = "\n\n".join(chunk["text"] for chunk in state["retrieved_chunks"])
     prompt = (
@@ -53,7 +53,7 @@ def grade_node(state: RAGState) -> dict:
 
 def rewrite_node(state: RAGState) -> dict:
     settings = get_settings()
-    llm = get_chat_model(settings.azure_deployment_rag).with_structured_output(RewrittenQuery)
+    llm = get_chat_model(settings.openai_model_rag).with_structured_output(RewrittenQuery)
 
     prompt = (
         "The following search query did not retrieve enough relevant information "
@@ -73,7 +73,7 @@ def rewrite_node(state: RAGState) -> dict:
 
 def generate_node(state: RAGState) -> dict:
     settings = get_settings()
-    llm = get_chat_model(settings.azure_deployment_rag)
+    llm = get_chat_model(settings.openai_model_rag)
 
     context = "\n\n".join(chunk["text"] for chunk in state["retrieved_chunks"])
     prompt = (
