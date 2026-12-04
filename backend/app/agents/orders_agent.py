@@ -21,7 +21,7 @@ ORDERS_SYSTEM_PROMPT = (
 
 def build_orders_agent():
     settings = get_settings()
-    model = get_chat_model(settings.azure_deployment_orders_tickets)
+    model = get_chat_model(settings.openai_model_orders_tickets)
     return create_agent(
         model,
         tools=[create_order, get_order_status],
