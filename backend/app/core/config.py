@@ -13,12 +13,11 @@ class Settings(BaseSettings):
     pinecone_api_key: str
     pinecone_index_name: str
 
-    azure_openai_endpoint: str
-    azure_openai_api_key: str
-    azure_deployment_router: str
-    azure_deployment_rag: str
-    azure_deployment_orders_tickets: str
-    azure_deployment_embeddings: str
+    openai_api_key: str
+    openai_model_router: str = "gpt-4o-mini"
+    openai_model_rag: str = "gpt-4o-mini"
+    openai_model_orders_tickets: str = "gpt-4o-mini"
+    openai_embedding_model: str = "text-embedding-3-small"
 
     gmail_client_id: str
     gmail_client_secret: str
