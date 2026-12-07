@@ -20,7 +20,7 @@ The project covers the whole stack: a document ingestion pipeline, an agentic re
  
 ## Tech stack
  
-**Backend:** FastAPI, LangGraph, LangChain, Pinecone, PostgreSQL (SQLAlchemy 2.0 async and Alembic), Azure OpenAI (Foundry, v1 API), Gmail API with OAuth
+**Backend:** FastAPI, LangGraph, LangChain, Pinecone, PostgreSQL (SQLAlchemy 2.0 async and Alembic), OpenAI API, Gmail API with OAuth
  
 **Frontend:** Next.js (App Router, Turbopack), TypeScript, Tailwind CSS, shadcn/ui, Framer Motion
  
