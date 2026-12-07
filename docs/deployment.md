@@ -54,7 +54,7 @@ All of these go in `backend/.env`, and `backend/.env.example` has the full list.
 |---------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|
 | `DATABASE_URL`                                                                                                      | Local Postgres, or overridden by `docker-compose.yml` to point at the `postgres` service |
 | `REFERENCE_DOCUMENT_PATH`                                                                                           | Local path to the product and policy reference PDF (gitignored, never committed)         |
-| `PINECONE_API_KEY`, `PINECONE_INDEX_NAME`                                                                           | Pinecone console                                                                         |
+| `PINECONE_API_KEY`, `PINECONE_INDEX_NAME`                                                                           | Pinecone console                                                                         
 | `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY`                                                                     | Azure portal, then your Foundry resource, then Keys and Endpoint                         |
 | `AZURE_DEPLOYMENT_ROUTER`, `AZURE_DEPLOYMENT_RAG`, `AZURE_DEPLOYMENT_ORDERS_TICKETS`, `AZURE_DEPLOYMENT_EMBEDDINGS` | The deployment names you chose when deploying each model in Foundry                      |
 | `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`                                                                            | Google Cloud Console OAuth client (Desktop app type)                                     |
