@@ -58,7 +58,7 @@ Ingestion is a standalone script, `ingestion/load_to_pinecone.py`. It is not par
  
 1. Extract the text from the PDF with `pypdf`.
 2. Split it into chunks with `RecursiveCharacterTextSplitter`, using 500 characters per chunk and 100 characters of overlap.
-3. Embed each chunk with `text-embedding-3-small` through Azure OpenAI's v1 API.
+3. Embed each chunk with `text-embedding-3-small` through the OpenAI API.
 4. Upsert the vectors into Pinecone in batches of 50. Chunk IDs are deterministic, a hash of the source and the chunk index, so running the script again on an updated PDF overwrites the existing vectors and does not create duplicates.
 ## Model selection
  
@@ -71,7 +71,7 @@ The idea is to match the model to the task, with cheaper models for simple class
 | Orders and tickets (conversation, tool calls) | GPT-5-mini             |
 | Embeddings                                    | text-embedding-3-small |
  
-All Azure OpenAI calls use the v1 API, which needs a `base_url` and an `api_key` but no `api_version`. They go through `ChatOpenAI` and `OpenAIEmbeddings` from `langchain_openai`, pointed at the Azure endpoint. I did not use the older versioned `AzureChatOpenAI` client.
+All model calls go straight to the OpenAI API and only need an `OPENAI_API_KEY`. They go through `ChatOpenAI` and `OpenAIEmbeddings` from `langchain_openai`, and the model names come from the settings in `app/core/config.py`.
  
 ## Streaming
  
